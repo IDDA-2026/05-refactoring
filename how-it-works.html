@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works — LLM Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LLM Dashboard</h1>
+    </header>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="tokenCounter.html">Token Counter</a>
+    </nav>
+    <main>
+      <section id="timeline">
+        <h2>How an LLM Processes Your Prompt</h2>
+        <ol class="timeline">
+          <li class="timeline-step">
+            <div class="step-marker">1</div>
+            <div class="step-content">
+              <h3>User Input</h3>
+              <p>The user types a prompt into the interface.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">2</div>
+            <div class="step-content">
+              <h3>Tokenisation</h3>
+              <p>The text is split into tokens — the units the model actually reads.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">3</div>
+            <div class="step-content">
+              <h3>Embedding</h3>
+              <p>Each token is converted into a numerical vector that captures meaning.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">4</div>
+            <div class="step-content">
+              <h3>Attention Layers</h3>
+              <p>The model weighs relationships between tokens to understand context.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">5</div>
+            <div class="step-content">
+              <h3>Prediction</h3>
+              <p>The model calculates probabilities for the next likely token.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <div class="step-marker">6</div>
+            <div class="step-content">
+              <h3>Output Generation</h3>
+              <p>Tokens are generated one at a time until the response is complete.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <p>LLM Dashboard — IDDA 2026</p>
+    </footer>
+  </body>
+</html>
