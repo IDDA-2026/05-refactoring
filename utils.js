@@ -1,45 +1,40 @@
-export function cleanText(text) {
+function cleanText(text) {
   return text.trim();
 }
 
-export function splitIntoWords(text) {
-  return text.split(" ");
+function splitIntoWords(text) {
+  return text.split(/\s+/);
 }
 
-export function removeEmptyWords(words) {
+function removeEmptyWords(words) {
   return words.filter(function(word) {
-    return word !== "";
+    return word !== '';
   });
 }
 
-export function estimateTokens(words) {
-  return Math.ceil(words.length * 0.75);
+function estimateTokens(text) {
+  return Math.ceil(text.length / 4);
 }
 
-export function countTokens(text) {
+function analyzeText(text) {
   const cleaned = cleanText(text);
-  const words = splitIntoWords(cleaned);
-  const filtered = removeEmptyWords(words);
-  return estimateTokens(filtered);
-}
 
-export function estimateCost(tokenCount, pricePerMillion) {
-  return (tokenCount / 1000000) * pricePerMillion;
-}
+  if (cleaned === '') {
+    return {
+      characters: 0,
+      words: 0,
+      tokens: 0
+    };
+  }
 
-export function characterCount(text) {
-  const cleaned = cleanText(text);
-  return cleaned.length;
-}
-
-export default function analyzeText(text) {
-  const cleaned = cleanText(text);
   const words = splitIntoWords(cleaned);
   const filtered = removeEmptyWords(words);
 
   return {
     characters: cleaned.length,
     words: filtered.length,
-    tokens: estimateTokens(filtered)
+    tokens: estimateTokens(cleaned)
   };
 }
+
+export default analyzeText;
