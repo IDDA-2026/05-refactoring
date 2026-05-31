@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive token counter with file upload, dynamic model pricing, and snapshot history."
+    />
+    <title>Token Counter | AI Developer Toolkit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&lt;/&gt;</span>
+          AI Dev Toolkit
+        </a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="llm-comparison.html">LLM Comparison</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="tokenCounter.html" class="active">Token Counter</a></li>
+            </ul>
+          </nav>
+          <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="tokenCounter">
+        <h2>Token Counter</h2>
+        <p>
+          Type, paste, or upload a .txt file to analyze your payload. Select a 2026 model to
+          calculate dynamic input cost, save snapshots with model tags, and copy text instantly.
+        </p>
+
+        <div class="file-import-row">
+          <label for="fileInput">Import file:</label>
+          <input type="file" id="fileInput" accept=".txt" />
+        </div>
+
+        <textarea
+          id="inputText"
+          rows="6"
+          placeholder="Type, paste, or upload text..."
+        ></textarea>
+
+        <div class="model-select-row">
+          <label for="modelSelect">Pricing model:</label>
+          <select id="modelSelect">
+            <option value="1.10">OpenAI o3-mini ($1.10/M)</option>
+            <option value="2.50">OpenAI GPT-4o ($2.50/M)</option>
+            <option value="3.00">Claude 3.7 Sonnet ($3.00/M)</option>
+            <option value="0.80">Claude 3.5 Haiku ($0.80/M)</option>
+            <option value="0.075">Gemini 2.0 Flash ($0.075/M)</option>
+            <option value="1.50">Gemini 2.0 Pro ($1.50/M)</option>
+          </select>
+        </div>
+
+        <div id="stats">
+          <span id="stat-chars">Characters: 0</span>
+          <span id="stat-words">Words: 0</span>
+          <span id="stat-tokens">Estimated tokens: 0</span>
+        </div>
+
+        <p id="cost-estimate">Estimated Input Cost: $0.00000</p>
+
+        <div class="btn-row">
+          <button id="save-btn" type="button" disabled>Save Snapshot</button>
+          <button id="copy-btn" type="button">Copy Text</button>
+          <button id="clear-btn" type="button">Clear History</button>
+        </div>
+
+        <p class="history-heading">Snapshot History</p>
+        <ul id="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>AI Developer Toolkit · Lab 05 · 2026 Edition</span>
+        <span>Powered by <code>utils.js</code> · <code>history.js</code> · <code>dom.js</code></span>
+      </div>
+    </footer>
+
+    <script type="module" src="dom.js"></script>
+  </body>
+</html>

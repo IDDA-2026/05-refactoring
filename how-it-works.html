@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn the 0.75 word-to-token rule, sub-word tokenization, and technical prompt costs."
+    />
+    <title>How It Works | AI Developer Toolkit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&lt;/&gt;</span>
+          AI Dev Toolkit
+        </a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="llm-comparison.html">LLM Comparison</a></li>
+              <li><a href="how-it-works.html" class="active">How It Works</a></li>
+              <li><a href="tokenCounter.html">Token Counter</a></li>
+            </ul>
+          </nav>
+          <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="page-title">The Core Mechanism</h1>
+      <p class="page-lead">
+        Before an LLM processes your prompt, a tokenizer converts raw text into subword tokens.
+        Understanding this pipeline is essential for managing cost, latency, and context limits.
+      </p>
+
+      <div class="info-grid">
+        <article class="info-panel">
+          <h2>The 0.75 Words-to-Tokens Ratio</h2>
+          <p>
+            For English prose, tokenizers produce roughly <strong>0.75 tokens per word</strong>
+            on average. Our counter inverts this relationship for instant browser-side estimates:
+          </p>
+          <code>estimateTokens(words) = Math.ceil(words.length × 0.75)</code>
+          <div class="example-chips">
+            <span class="example-chip">1 word → <strong>1</strong> token</span>
+            <span class="example-chip">2 words → <strong>2</strong> tokens</span>
+            <span class="example-chip">4 words → <strong>3</strong> tokens</span>
+            <span class="example-chip">8 words → <strong>6</strong> tokens</span>
+          </div>
+          <span class="highlight-stat">Fast approximation · no BPE download required</span>
+        </article>
+
+        <article class="info-panel">
+          <h2>Sub-Word Tokenization Behavior</h2>
+          <p>
+            Real tokenizers use <strong>Byte-Pair Encoding (BPE)</strong> to merge frequent
+            character pairs into vocabulary entries. When a word isn't in the vocabulary, it
+            splits into subword chunks:
+          </p>
+          <ul>
+            <li><code>tokenization</code> → <code>token</code> + <code>ization</code> (2 tokens)</li>
+            <li><code>microservices</code> → <code>micro</code> + <code>services</code> (2 tokens)</li>
+            <li><code>getUserById</code> → <code>get</code> + <code>User</code> + <code>By</code> + <code>Id</code> (4+ tokens)</li>
+            <li><code>const</code> → often 1 token (common in code training data)</li>
+          </ul>
+          <p>
+            CamelCase, snake_case, UUIDs, and JSON keys each inflate token counts beyond what
+            a simple word count suggests.
+          </p>
+        </article>
+
+        <article class="info-panel">
+          <h2>Why Technical Characters Expand Costs</h2>
+          <p>
+            Developer payloads contain patterns that tokenizers handle inefficiently compared
+            to natural language:
+          </p>
+          <ul>
+            <li><strong>Special characters</strong> — brackets, operators, and escape sequences often become standalone tokens.</li>
+            <li><strong>Whitespace in code</strong> — indentation and blank lines still consume tokens.</li>
+            <li><strong>Long strings</strong> — URLs, base64, and hashes split into many subword pieces.</li>
+            <li><strong>Repeated structures</strong> — JSON arrays with similar keys multiply token overhead.</li>
+          </ul>
+          <span class="highlight-stat">Same word count ≠ same token count in code vs prose</span>
+        </article>
+
+        <article class="info-panel">
+          <h2>Our Processing Pipeline</h2>
+          <p>
+            The token counter runs four pure functions from <code>utils.js</code> on every
+            keystroke, then applies dynamic pricing from your selected 2026 model:
+          </p>
+          <div class="pipeline">
+            <span class="pipeline-step">cleanText()</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">splitIntoWords()</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">removeEmptyWords()</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">estimateTokens()</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">calculateCost()</span>
+          </div>
+          <ol style="margin-top: var(--space-md); color: var(--color-text-muted); font-size: 0.9375rem;">
+            <li><code>cleanText()</code> — trims outer whitespace</li>
+            <li><code>splitIntoWords()</code> — splits on space characters</li>
+            <li><code>removeEmptyWords()</code> — filters empty strings</li>
+            <li><code>analyzeText()</code> — returns character, word, and token metrics</li>
+            <li><code>calculateCost()</code> — applies selected model's $/M input rate</li>
+          </ol>
+          <span class="highlight-stat">utils.js → history.js → dom.js</span>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>AI Developer Toolkit · Lab 05 · 2026 Edition</span>
+        <span>Powered by <code>utils.js</code> · <code>history.js</code> · <code>dom.js</code></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById('theme-toggle');
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') document.body.classList.add('light-mode');
+        toggle.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+        toggle.addEventListener('click', function () {
+          document.body.classList.toggle('light-mode');
+          var isLight = document.body.classList.contains('light-mode');
+          localStorage.setItem('theme', isLight ? 'light' : 'dark');
+          toggle.textContent = isLight ? '☀️' : '🌙';
+        });
+      })();
+    </script>
+  </body>
+</html>
